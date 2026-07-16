@@ -29,6 +29,12 @@ import (
 )
 
 func NewRunner(config *Config) coderunner.Runner {
+	denoPath := "deno"
+	if resolvedPath, err := exec.LookPath("deno"); err == nil {
+		denoPath = resolvedPath
+	}
+	config.DenoPath = denoPath
+
 	return &runner{
 		pyPath:     fileutil.GetPython3Path(),
 		scriptPath: fileutil.GetPythonFilePath("sandbox.py"),
@@ -46,6 +52,7 @@ type Config struct {
 	NodeModulesDir string   `json:"node_modules_dir,omitempty"`
 	TimeoutSeconds float64  `json:"timeout_seconds,omitempty"`
 	MemoryLimitMB  int64    `json:"memory_limit_mb,omitempty"`
+	DenoPath       string   `json:"deno_path,omitempty"`
 }
 
 type runner struct {
@@ -54,13 +61,11 @@ type runner struct {
 }
 
 func (runner *runner) Run(ctx context.Context, request *coderunner.RunRequest) (*coderunner.RunResponse, error) {
-	if request.Language == coderunner.JavaScript {
-		return nil, fmt.Errorf("js not supported yet")
-	}
 	b, err := json.Marshal(req{
-		Config: runner.config,
-		Code:   request.Code,
-		Params: request.Params,
+		Config:   runner.config,
+		Code:     request.Code,
+		Params:   request.Params,
+		Language: request.Language,
 	})
 	if err != nil {
 		return nil, err
@@ -104,9 +109,10 @@ func (runner *runner) Run(ctx context.Context, request *coderunner.RunRequest) (
 }
 
 type req struct {
-	Config *Config        `json:"config"`
-	Code   string         `json:"code"`
-	Params map[string]any `json:"params"`
+	Config   *Config             `json:"config"`
+	Code     string              `json:"code"`
+	Params   map[string]any      `json:"params"`
+	Language coderunner.Language `json:"language"`
 }
 
 type resp struct {

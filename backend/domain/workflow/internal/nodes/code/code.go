@@ -157,12 +157,14 @@ func convertCodeLanguage(l int64) (coderunner.Language, error) {
 }
 
 func (c *Config) Build(_ context.Context, ns *schema.NodeSchema, _ ...schema.BuildOption) (any, error) {
-
-	if c.Language != coderunner.Python {
-		return nil, errors.New("only support python language")
+	var importErr error
+	switch c.Language {
+	case coderunner.Python:
+		importErr = validatePythonImports(c.Code)
+	case coderunner.JavaScript:
+	default:
+		return nil, fmt.Errorf("unsupported language: %s", c.Language)
 	}
-
-	importErr := validatePythonImports(c.Code)
 
 	return &Runner{
 		code:         c.Code,

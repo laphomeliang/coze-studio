@@ -19,6 +19,9 @@
 package coze
 
 import (
+	"context"
+
+	"github.com/cloudwego/hertz/pkg/app"
 	"github.com/cloudwego/hertz/pkg/app/server"
 	coze "github.com/coze-dev/coze-studio/backend/api/handler/coze"
 )
@@ -69,6 +72,25 @@ func Register(r *server.Hertz) {
 				_upload.GET("/apply_upload_action", append(_applyuploadactionMw(), coze.ApplyUploadAction)...)
 				_upload.POST("/apply_upload_action", append(_applyuploadaction0Mw(), coze.ApplyUploadAction)...)
 				_upload.POST("/*tos_uri", append(_commonuploadMw(), coze.CommonUpload)...)
+			}
+		}
+		{
+			_devops := _api.Group("/devops", _devopsMw()...)
+			{
+				_debugger := _devops.Group("/debugger", _debuggerMw()...)
+				{
+					_v1 := _debugger.Group("/v1", _debugger_v1Mw()...)
+					{
+						_coze := _v1.Group("/coze", _v1_cozeMw()...)
+						{
+							_testcase := _coze.Group("/testcase", _testcaseMw()...)
+							{
+								_casedata := _testcase.Group("/casedata", _casedataMw()...)
+								_casedata.POST("/check", append(_checkcaseduplicateMw(), coze.CheckCaseDuplicate)...)
+							}
+						}
+					}
+				}
 			}
 		}
 		{
@@ -187,6 +209,7 @@ func Register(r *server.Hertz) {
 				_product.POST("/duplicate", append(_publicduplicateproductMw(), coze.PublicDuplicateProduct)...)
 				_product.POST("/favorite", append(_publicfavoriteproductMw(), coze.PublicFavoriteProduct)...)
 				_favorite := _product.Group("/favorite", _favoriteMw()...)
+				_favorite.GET("/list", append(_publicgetuserfavoritelistv2Mw(), coze.PublicGetUserFavoriteListV2)...)
 				_favorite.GET("/list.v2", append(_publicgetuserfavoritelistv2Mw(), coze.PublicGetUserFavoriteListV2)...)
 				_product.GET("/list", append(_publicgetproductlistMw(), coze.PublicGetProductList)...)
 				_product.GET("/search", append(_publicsearchproductMw(), coze.PublicSearchProduct)...)
@@ -374,6 +397,9 @@ func Register(r *server.Hertz) {
 			_plugin_api.POST("/get_updated_apis", append(_getupdatedapisMw(), coze.GetUpdatedAPIs)...)
 			_plugin_api.POST("/get_user_authority", append(_getuserauthorityMw(), coze.GetUserAuthority)...)
 			_plugin_api.POST("/library_resource_list", append(_libraryresourcelistMw(), coze.LibraryResourceList)...)
+			_plugin_api.POST("/wakeup_ide_plugin", append(_plugin_apiMw(), func(ctx context.Context, c *app.RequestContext) {
+				c.JSON(200, map[string]interface{}{"code": 0, "msg": "success", "data": map[string]interface{}{}})
+			})...)
 			_plugin_api.POST("/project_resource_list", append(_projectresourcelistMw(), coze.ProjectResourceList)...)
 			_plugin_api.POST("/publish_plugin", append(_publishpluginMw(), coze.PublishPlugin)...)
 			_plugin_api.POST("/register", append(_registerpluginMw(), coze.RegisterPlugin)...)
@@ -427,6 +453,12 @@ func Register(r *server.Hertz) {
 			_workflow_api.POST("/delete_strategy", append(_getdeletestrategyMw(), coze.GetDeleteStrategy)...)
 			_workflow_api.POST("/example_workflow_list", append(_getexampleworkflowlistMw(), coze.GetExampleWorkFlowList)...)
 			_workflow_api.GET("/get_node_execute_history", append(_getnodeexecutehistoryMw(), coze.GetNodeExecuteHistory)...)
+			_workflow_api.GET("/get_trigger", append(_workflow_apiMw(), func(ctx context.Context, c *app.RequestContext) {
+				c.JSON(200, map[string]interface{}{"code": 0, "msg": "success", "data": map[string]interface{}{}})
+			})...)
+			_workflow_api.GET("/list_trigger_events", append(_workflow_apiMw(), func(ctx context.Context, c *app.RequestContext) {
+				c.JSON(200, map[string]interface{}{"code": 0, "msg": "success", "data": map[string]interface{}{}})
+			})...)
 			_workflow_api.GET("/get_process", append(_getworkflowprocessMw(), coze.GetWorkFlowProcess)...)
 			_workflow_api.POST("/get_trace", append(_gettracesdkMw(), coze.GetTraceSDK)...)
 			_workflow_api.POST("/history_schema", append(_gethistoryschemaMw(), coze.GetHistorySchema)...)

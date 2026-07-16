@@ -26,6 +26,7 @@ import (
 
 	"github.com/coze-dev/coze-studio/backend/domain/workflow/entity/vo"
 	"github.com/coze-dev/coze-studio/backend/domain/workflow/internal/nodes"
+	"github.com/coze-dev/coze-studio/backend/domain/workflow/internal/schema"
 	"github.com/coze-dev/coze-studio/backend/infra/coderunner"
 	mockcode "github.com/coze-dev/coze-studio/backend/internal/mock/domain/workflow/crossdomain/code"
 	"github.com/coze-dev/coze-studio/backend/pkg/ctxcache"
@@ -254,4 +255,21 @@ async def main(args:Args)->Output:
 		assert.Contains(t, s, "field key1.1 is not number")
 
 	})
+}
+
+func TestConfigBuild_JavaScriptAllowed(t *testing.T) {
+	c := &Config{
+		Code: `
+async function main({ params }: Args): Promise<Output> {
+	return {
+		key0: params.input,
+	};
+}
+`,
+		Language: coderunner.JavaScript,
+	}
+
+	runner, err := c.Build(t.Context(), &schema.NodeSchema{})
+	assert.NoError(t, err)
+	assert.NotNil(t, runner)
 }

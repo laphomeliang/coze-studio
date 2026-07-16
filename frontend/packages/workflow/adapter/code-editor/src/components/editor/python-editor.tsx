@@ -35,6 +35,7 @@ export const PythonEditor = (props: EditorProps & EditorOtherProps) => {
     didMount,
     onChange,
     defaultLanguage,
+    language,
   } = props;
 
   return (
@@ -49,7 +50,7 @@ export const PythonEditor = (props: EditorProps & EditorOtherProps) => {
         didMount={api => {
           didMount?.(api);
           api.$on('change', ({ value }) => {
-            onChange?.(value, defaultLanguage);
+            onChange?.(value, language || defaultLanguage);
           });
         }}
         defaultValue={defaultContent}

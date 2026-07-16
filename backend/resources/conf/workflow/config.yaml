@@ -1,0 +1,5 @@
+NodeOfCodeConfig:
+    SupportThirdPartModules:
+        - httpx
+        - numpy
+        - pallas_py

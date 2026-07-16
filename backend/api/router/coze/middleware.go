@@ -1759,3 +1759,33 @@ func _pluginoauthauthorizationcodeMw() []app.HandlerFunc {
 	// your code...
 	return nil
 }
+
+// --- debugger / testcase / casedata middleware ---
+
+func _devopsMw() []app.HandlerFunc {
+	return nil
+}
+
+func _debuggerMw() []app.HandlerFunc {
+	return nil
+}
+
+func _debugger_v1Mw() []app.HandlerFunc {
+	return nil
+}
+
+func _v1_cozeMw() []app.HandlerFunc {
+	return nil
+}
+
+func _testcaseMw() []app.HandlerFunc {
+	return nil
+}
+
+func _casedataMw() []app.HandlerFunc {
+	return nil
+}
+
+func _checkcaseduplicateMw() []app.HandlerFunc {
+	return nil
+}

@@ -24,6 +24,7 @@ import (
 	"io"
 	"os"
 	"os/exec"
+	"runtime"
 	"strings"
 
 	"github.com/cloudwego/eino/components/document/parser"
@@ -100,7 +101,12 @@ func ParseByPython(config *contract.Config, storage storage.Storage, ocr ocr.OCR
 			return nil, fmt.Errorf("[ParseByPython] close write request pipe failed, %w", err)
 		}
 
-		cmd := exec.Command(pyPath, scriptPath)
+		var cmd *exec.Cmd
+		if runtime.GOOS == "windows" {
+			cmd = exec.Command("cmd", "/c", pyPath, scriptPath)
+		} else {
+			cmd = exec.Command(pyPath, scriptPath)
+		}
 		cmd.Stdin = reader
 		cmd.Stdout = os.Stdout
 		cmd.ExtraFiles = []*os.File{w, pr}

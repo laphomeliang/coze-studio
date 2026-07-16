@@ -37,6 +37,7 @@ export const TypescriptEditor = (props: EditorProps & EditorOtherProps) => {
     didMount,
     onChange,
     defaultLanguage,
+    language,
     input,
     output,
   } = props;
@@ -59,7 +60,7 @@ export const TypescriptEditor = (props: EditorProps & EditorOtherProps) => {
         didMount={api => {
           didMount?.(api);
           api.$on('change', ({ value }) => {
-            onChange?.(value, defaultLanguage);
+            onChange?.(value, language || defaultLanguage);
           });
         }}
         defaultValue={defaultContent}

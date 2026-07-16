@@ -1,0 +1,33 @@
+services:
+  mysql:
+    ports:
+      - "3306:3306"
+  redis:
+    ports:
+      - "6379:6379"
+  elasticsearch:
+    ports:
+      - "9200:9200"
+  minio:
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+  etcd:
+    ports:
+      - "2379:2379"
+      - "2380:2380"
+  milvus:
+    ports:
+      - "19530:19530"
+      - "9091:9091"
+  nsqlookupd:
+    ports:
+      - "4160:4160"
+      - "4161:4161"
+  nsqd:
+    ports:
+      - "4150:4150"
+      - "4151:4151"
+  nsqadmin:
+    ports:
+      - "4171:4171"
